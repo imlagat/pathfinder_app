@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guide — PathFinder</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">⌕</span> PathFinder</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="mac.html">macOS</a>
+        <a href="windows.html">Windows</a>
+        <a class="active" href="guide.html">Guide</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">How to use it</span>
+    <h1>A quick guide</h1>
+    <p class="lead">Three tabs, one job: tell you where something is without opening Finder or Explorer.</p>
+
+    <h2>Find a file</h2>
+    <p>Type at least two characters of a filename or folder name. Choose how to search:</p>
+    <div class="grid">
+      <article class="card green"><span class="tag">Default</span><h3>Fast index + fallback</h3><p>Searches the cached index instantly, then asks Spotlight only if fewer than five results were found.</p></article>
+      <article class="card"><span class="tag">Precise</span><h3>Index only</h3><p>Only paths from the cached index. Fastest possible, but limited to common folders.</p></article>
+      <article class="card"><span class="tag">Wide</span><h3>Full folder scan</h3><p>Walks the folders live. Slower, but it sees changes made since the last index build.</p></article>
+    </div>
+    <p>The status line shows result count, elapsed milliseconds, and which source answered. Use <strong>Rebuild index</strong> if you just added a lot of files.</p>
+
+    <h2>Check a path</h2>
+    <p>Paste an absolute path or use <code>~</code> for your home folder. You get an exists / missing badge plus size, modified date, and permissions.</p>
+
+    <h2>Installed apps</h2>
+    <p>Lists every <code>.app</code> bundle on macOS, or top-level <code>.exe</code> files in Program Files on Windows. Filter the list by typing in the box.</p>
+
+    <h2>Result actions</h2>
+    <p><strong>Copy path</strong> puts the full path on your clipboard. <strong>Reveal</strong> opens the parent folder in Finder or Explorer with the item selected.</p>
+
+    <div class="note"><strong>Index location:</strong> the database is stored in <code>~/.pathfinder</code>, outside the application bundle, so it survives app updates.</div>
+  </main>
+
+  <footer class="footer"><div class="wrap">PathFinder · built for local file search · <a href="about.html">About &amp; credits</a></div></footer>
+</body>
+</html>

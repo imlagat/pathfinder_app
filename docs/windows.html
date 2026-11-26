@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows — PathFinder</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">⌕</span> PathFinder</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="mac.html">macOS</a>
+        <a class="active" href="windows.html">Windows</a>
+        <a href="guide.html">Guide</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">Windows setup</span>
+    <h1>Get the Windows build</h1>
+    <p class="lead">A real <code>.exe</code> has to be produced on Windows. There are two straightforward ways to get one.</p>
+
+    <h2>Option 1 — GitHub Actions</h2>
+    <ol class="steps">
+      <li>Push the source to a GitHub repository.</li>
+      <li>Open <strong>Actions → Build PathFinder installers → Run workflow</strong>.</li>
+      <li>Download the <code>PathFinder-windows-exe</code> artifact and unzip it to get <code>PathFinder.exe</code>.</li>
+    </ol>
+
+    <h2>Option 2 — Build locally</h2>
+    <ol class="steps">
+      <li>Download the <a href="downloads/PathFinder-source.zip">source archive</a> and the <a href="downloads/build-windows.bat">build script</a>, and put the script in the extracted folder.</li>
+      <li>Install Python 3 from python.org, then double-click <code>build-windows.bat</code>.</li>
+      <li>The executable appears in <code>dist\PathFinder.exe</code>.</li>
+    </ol>
+
+    <pre><code>python -m pip install --upgrade pyinstaller
+python -m PyInstaller --noconfirm --onefile --clean ^
+  --name PathFinder ^
+  --add-data "server.py;." ^
+  --add-data "public;public" ^
+  launcher.py</code></pre>
+
+    <div class="note"><strong>What it does:</strong> the executable starts the same local server and opens your browser at <code>http://127.0.0.1:8765</code>. Reveal uses <code>explorer /select</code>, and the index lives in your user profile.</div>
+  </main>
+
+  <footer class="footer"><div class="wrap">PathFinder · built for local file search · <a href="about.html">About &amp; credits</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — PathFinder</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">⌕</span> PathFinder</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="downloads.html">Downloads</a>
+        <a href="mac.html">macOS</a>
+        <a href="windows.html">Windows</a>
+        <a href="guide.html">Guide</a>
+        <a class="active" href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">The details</span>
+    <h1>About PathFinder</h1>
+    <p class="lead">A small, local-first tool that answers one question: where is this thing on my computer?</p>
+
+    <h2>Design choices</h2>
+    <p>The backend is a single Python file using only the standard library. A background thread builds an index of common folders, stores it in SQLite, and mirrors it in memory so a typical query is a substring scan over a few tens of thousands of names. Spotlight is used as a fallback rather than on every keystroke.</p>
+    <p>The interface is plain HTML and CSS served by that same process on <code>127.0.0.1</code>. Nothing is uploaded, and no third-party package is required to run the source version.</p>
+
+    <h2>Limits</h2>
+    <p>It matches names, not file contents. App bundle internals are intentionally skipped during indexing to keep the build fast — the bundle itself is still listed as an application. The index refreshes every 15 minutes or when you press Rebuild index.</p>
+
+    <h2>Credits</h2>
+    <p>The copy-path and reveal-in-Finder workflow was inspired by <a href="https://dev.to/kunkka19xx/i-built-look-because-spotlight-didnt-match-how-i-work-3bmh">a DEV post about a macOS launcher</a>, and the decision to keep a non-keyword fallback was shaped by <a href="https://dev.to/akartit/embeddinggemma-2-vs-mac-spotlight-3030-vs-530-offline-on-my-mac-3pao">a Spotlight comparison on DEV</a>.</p>
+
+    <div class="actions"><a class="button primary" href="downloads.html">Get the downloads</a><a class="button secondary" href="guide.html">Read the guide</a></div>
+  </main>
+
+  <footer class="footer"><div class="wrap">PathFinder · built for local file search · <a href="index.html">Home</a></div></footer>
+</body>
+</html>

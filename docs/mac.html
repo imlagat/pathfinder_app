@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>macOS — PathFinder</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark">⌕</span> PathFinder</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="downloads.html">Downloads</a>
+        <a class="active" href="mac.html">macOS</a>
+        <a href="windows.html">Windows</a>
+        <a href="guide.html">Guide</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="eyebrow">macOS setup</span>
+    <h1>Install on your Mac</h1>
+    <p class="lead">The disk image contains a small app that starts the local server and opens the interface in your default browser.</p>
+
+    <div class="actions"><a class="button primary" href="downloads/PathFinder.dmg" download>Download the .dmg</a></div>
+
+    <h2>Three steps</h2>
+    <ol class="steps">
+      <li>Open <code>PathFinder.dmg</code> and drag <strong>PathFinder.app</strong> into your Applications folder.</li>
+      <li>Double-click the app. If macOS blocks it the first time, right-click and choose <strong>Open</strong>.</li>
+      <li>Your browser opens at <code>http://127.0.0.1:8765</code>. Start typing a filename in the first tab.</li>
+    </ol>
+
+    <div class="grid">
+      <article class="card green">
+        <span class="tag">Fast</span>
+        <h3>Cached index</h3>
+        <p>The first launch builds an index of common folders in the background. After that, searches usually answer in a few milliseconds.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Fallback</span>
+        <h3>Spotlight included</h3>
+        <p>When the index has fewer than five matches, PathFinder asks Spotlight so files outside the indexed folders still show up.</p>
+      </article>
+    </div>
+
+    <div class="note"><strong>Requirement:</strong> Python 3 must be installed (<code>python3</code> on your PATH). macOS ships with a stub that may prompt you to install Xcode Command Line Tools — that is enough.</div>
+  </main>
+
+  <footer class="footer"><div class="wrap">PathFinder · built for local file search · <a href="about.html">About &amp; credits</a></div></footer>
+</body>
+</html>
